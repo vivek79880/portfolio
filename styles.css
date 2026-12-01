@@ -82,6 +82,20 @@ button {
   top: 1rem;
 }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  background: var(--lime);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
 .mono {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -143,6 +157,7 @@ button {
 }
 
 .nav a {
+  position: relative;
   font-size: 0.9375rem;
   font-weight: 500;
   opacity: 0.8;
@@ -150,9 +165,32 @@ button {
   color: inherit;
 }
 
+.nav a:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s var(--ease);
+}
+
+.site-header.is-scrolled .nav a:not(.nav-cta)::after {
+  background: var(--forest);
+}
+
 .nav a:hover,
-.nav a:focus-visible {
+.nav a:focus-visible,
+.nav a.is-active {
   opacity: 1;
+}
+
+.nav a:not(.nav-cta):hover::after,
+.nav a:not(.nav-cta).is-active::after {
+  transform: scaleX(1);
 }
 
 .nav-cta {
@@ -251,6 +289,8 @@ button {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  --px: 0px;
+  --py: 0px;
 }
 
 .hero-pattern {
@@ -260,35 +300,68 @@ button {
   background-color: transparent;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23d2e823'/%3E%3C/svg%3E");
   background-size: 22px 22px;
+  animation: pattern-drift 28s linear infinite;
 }
 
-.hero-pattern::after {
-  content: "";
+.hero-shape {
   position: absolute;
+  will-change: transform;
+}
+
+.hero-shape-dark {
   right: -4%;
   top: 12%;
   width: min(38vw, 24rem);
   height: min(38vw, 24rem);
   border-radius: 2rem;
   background: var(--forest-deep);
-  transform: rotate(12deg);
+  transform: translate3d(calc(var(--px) * -1), calc(var(--py) * -1), 0) rotate(12deg);
+  transition: transform 0.35s var(--ease);
+  animation: shape-float-a 9s ease-in-out infinite alternate;
 }
 
-.hero-pattern::before {
-  content: "";
-  position: absolute;
+.hero-shape-lime {
   right: 8%;
   bottom: 18%;
   width: min(22vw, 13rem);
   height: min(22vw, 13rem);
   border-radius: 1.35rem;
   background: var(--lime);
-  transform: rotate(-8deg);
+  transform: translate3d(var(--px), var(--py), 0) rotate(-8deg);
+  transition: transform 0.25s var(--ease);
+  animation: shape-float-b 7.5s ease-in-out infinite alternate;
+}
+
+@keyframes pattern-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 44px 44px;
+  }
+}
+
+@keyframes shape-float-a {
+  0% {
+    margin-top: 0;
+  }
+  100% {
+    margin-top: 18px;
+  }
+}
+
+@keyframes shape-float-b {
+  0% {
+    margin-bottom: 0;
+  }
+  100% {
+    margin-bottom: 20px;
+  }
 }
 
 @media (max-width: 700px) {
-  .hero-pattern::before,
-  .hero-pattern::after {
+  .hero-shape-dark,
+  .hero-shape-lime {
     opacity: 0.55;
   }
 }
@@ -315,6 +388,59 @@ button {
   z-index: 2;
 }
 
+.brand-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.brand-line > span {
+  display: inline-block;
+  animation: line-rise 0.85s var(--ease) both;
+}
+
+.brand-line:nth-child(2) > span {
+  animation-delay: 0.11s;
+}
+
+.hero-stagger {
+  animation: fade-up 0.75s var(--ease) both;
+}
+
+.hero-content .eyebrow.hero-stagger {
+  animation-delay: 0.04s;
+}
+
+.hero-content .lede.hero-stagger {
+  animation-delay: 0.24s;
+}
+
+.hero-content .hero-actions.hero-stagger {
+  animation-delay: 0.34s;
+}
+
+@keyframes line-rise {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .lede {
   margin: 0 0 2rem;
   max-width: 34rem;
@@ -337,11 +463,16 @@ button {
   border-radius: 0.45rem;
   font-weight: 600;
   font-size: 0.95rem;
-  transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+  transition: transform 0.22s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  will-change: transform;
 }
 
 .btn:hover {
   transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn:focus-visible {
@@ -389,9 +520,28 @@ button {
 }
 
 .impact-item {
+  position: relative;
   padding: clamp(1.75rem, 4vw, 2.75rem) var(--space);
   border-right: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
+  transition: background 0.25s var(--ease);
+}
+
+.impact-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--forest);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease);
+}
+
+.impact-item:hover::after {
+  transform: scaleX(1);
 }
 
 .impact-item:nth-child(2n) {
@@ -468,11 +618,40 @@ button {
   border-radius: var(--radius);
   margin-bottom: 1rem;
   color: var(--marble);
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.35s var(--ease), border-color 0.3s var(--ease);
+  will-change: transform;
 }
 
 .case:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
+}
+
+.tags li {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--hairline-light);
+  border-radius: 0.35rem;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.case:hover .tags li {
+  transform: translateY(-1px);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  font-weight: 600;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 0.1rem;
+  transition: gap 0.25s var(--ease), opacity 0.2s var(--ease);
+}
+
+.text-link:hover {
+  gap: 0.55rem;
 }
 
 .case-forest {
@@ -541,22 +720,6 @@ button {
   padding: 0;
 }
 
-.tags li {
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--hairline-light);
-  border-radius: 0.35rem;
-  font-size: 0.8rem;
-  font-family: var(--font-mono);
-}
-
-.text-link {
-  display: inline-block;
-  margin-top: 1.25rem;
-  font-weight: 600;
-  border-bottom: 1.5px solid currentColor;
-  padding-bottom: 0.1rem;
-}
-
 /* —— Experience —— */
 .experience {
   padding: clamp(4rem, 10vw, 7rem) var(--rail);
@@ -571,10 +734,33 @@ button {
 }
 
 .exp-item {
+  position: relative;
   display: grid;
   gap: 1rem;
-  padding: 2rem 0;
+  padding: 2rem 0 2rem 0;
   border-top: 1px solid var(--hairline);
+  transition: padding-left 0.3s var(--ease);
+}
+
+.exp-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 3px;
+  background: var(--forest);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.35s var(--ease);
+}
+
+.exp-item:hover {
+  padding-left: 1rem;
+}
+
+.exp-item:hover::before {
+  transform: scaleY(1);
 }
 
 .exp-aside .exp-role {
@@ -639,6 +825,13 @@ button {
   background: color-mix(in srgb, var(--marble) 6%, transparent);
   border: 1px solid var(--hairline-light);
   border-radius: var(--radius);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.skill-block:hover {
+  transform: translateY(-4px);
+  border-color: var(--lime);
+  background: color-mix(in srgb, var(--marble) 10%, transparent);
 }
 
 .skill-block h3 {
@@ -688,6 +881,12 @@ button {
   background: var(--lichen);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.aside-block:hover {
+  transform: translateY(-3px);
+  border-color: var(--forest);
 }
 
 .aside-title {
@@ -795,20 +994,9 @@ button {
 .impact.is-visible .impact-item:nth-child(3) { transition-delay: 0.19s; }
 .impact.is-visible .impact-item:nth-child(4) { transition-delay: 0.26s; }
 
-.brand {
-  animation: brand-in 0.9s var(--ease) both;
-}
-
-@keyframes brand-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+.skill-grid .skill-block:nth-child(2) { transition-delay: 0.08s; }
+.skill-grid .skill-block:nth-child(3) { transition-delay: 0.14s; }
+.skill-grid .skill-block:nth-child(4) { transition-delay: 0.2s; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -818,7 +1006,14 @@ button {
   [data-reveal],
   .impact-item,
   .brand,
-  .case {
+  .brand-line > span,
+  .hero-stagger,
+  .hero-pattern,
+  .hero-shape,
+  .case,
+  .skill-block,
+  .aside-block,
+  .exp-item {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

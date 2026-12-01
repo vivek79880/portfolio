@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-reveal>
@@ -46,15 +47,20 @@
       <section class="hero" id="top">
         <div class="hero-plane" aria-hidden="true">
           <div class="hero-pattern"></div>
+          <div class="hero-shape hero-shape-dark"></div>
+          <div class="hero-shape hero-shape-lime"></div>
         </div>
         <div class="hero-content" data-reveal>
-          <p class="eyebrow">AI Product Manager · Gurugram</p>
-          <h1 class="brand">Vivek<br />Parashar</h1>
-          <p class="lede">
+          <p class="eyebrow hero-stagger">AI Product Manager · Gurugram</p>
+          <h1 class="brand">
+            <span class="brand-line"><span>Vivek</span></span>
+            <span class="brand-line"><span>Parashar</span></span>
+          </h1>
+          <p class="lede hero-stagger">
             I ship AI-powered workflows and blockchain products that grow fast —
             from wallet launches to monetization systems.
           </p>
-          <div class="hero-actions">
+          <div class="hero-actions hero-stagger">
             <a class="btn btn-lime" href="#work">View selected work</a>
             <a class="btn btn-ghost" href="mailto:vivekparashar47204@gmail.com">Email me</a>
           </div>
@@ -63,19 +69,19 @@
 
       <section class="impact" aria-label="Impact highlights" data-reveal>
         <div class="impact-item">
-          <p class="impact-value">20K+</p>
+          <p class="impact-value" data-count-to="20" data-suffix="K+">20K+</p>
           <p class="impact-label">Users in 30 days<br />Canton Network wallet</p>
         </div>
         <div class="impact-item">
-          <p class="impact-value">85–90%</p>
+          <p class="impact-value" data-count-range="85-90" data-suffix="%">85–90%</p>
           <p class="impact-label">Faster query handling<br />Claude + MCP workflow</p>
         </div>
         <div class="impact-item">
-          <p class="impact-value">40%</p>
+          <p class="impact-value" data-count-to="40" data-suffix="%">40%</p>
           <p class="impact-label">Faster execution<br />AI-assisted PRDs &amp; research</p>
         </div>
         <div class="impact-item">
-          <p class="impact-value">25%</p>
+          <p class="impact-value" data-count-to="25" data-suffix="%">25%</p>
           <p class="impact-label">BRN lift at OYO<br />Listing &amp; CRM improvements</p>
         </div>
       </section>
@@ -92,6 +98,26 @@
         <article class="case case-forest" data-reveal>
           <div class="case-meta">
             <span class="mono">01 · Cypherock</span>
+            <span class="mono">Ownership · Launch</span>
+          </div>
+          <h3>End-to-end launch execution for the Cypherock X0, a hardware-integrated mobile wallet</h3>
+          <p>
+            Coordinated mobile engineering, firmware, QA, design, and operations to ship
+            user-centric improvements across PIN security, transaction notifications, and
+            wallet lockout flows — managed the Android launch and facilitated critical
+            post-release issue resolution within 1 hour. The pre-launch announcement generated
+            200+ orders within a week, with average profit holding steady at $8K+ USD.
+          </p>
+          <ul class="tags">
+            <li>Mobile + Firmware</li>
+            <li>Android launch</li>
+            <li>Security &amp; UX flows</li>
+          </ul>
+        </article>
+
+        <article class="case case-ink" data-reveal>
+          <div class="case-meta">
+            <span class="mono">02 · Cypherock</span>
             <span class="mono">Growth · Web3</span>
           </div>
           <h3>Scaling a non-custodial wallet to 20,000+ users in 30 days</h3>
@@ -106,9 +132,9 @@
           </ul>
         </article>
 
-        <article class="case case-ink" data-reveal>
+        <article class="case case-currant" data-reveal>
           <div class="case-meta">
-            <span class="mono">02 · Cypherock</span>
+            <span class="mono">03 · Cypherock</span>
             <span class="mono">AI · Operations</span>
           </div>
           <h3>AI customer-query workflow that cut processing time 85–90%</h3>
@@ -123,9 +149,9 @@
           </ul>
         </article>
 
-        <article class="case case-currant" data-reveal>
+        <article class="case case-forest" data-reveal>
           <div class="case-meta">
-            <span class="mono">03 · Cypherock</span>
+            <span class="mono">04 · Cypherock</span>
             <span class="mono">Delivery · Monetization</span>
           </div>
           <h3>White-label delivery, multi-chain integrations &amp; AMM monetization</h3>
@@ -143,7 +169,7 @@
 
         <article class="case case-marble" data-reveal>
           <div class="case-meta">
-            <span class="mono">04 · Project</span>
+            <span class="mono">05 · Project</span>
             <span class="mono">AI · Blockchain</span>
           </div>
           <h3>AI Blockchain Transaction Analyzer</h3>
@@ -178,8 +204,10 @@
             <div class="exp-body">
               <h3>Cypherock <span>· Gurugram</span></h3>
               <ul>
+                <li>Led end-to-end product execution for Cypherock X0, a hardware-integrated mobile wallet — coordinating mobile, firmware, QA, design, and operations; drove improvements across PIN security, transaction notifications, and wallet lockout flows, managed Android launch, and resolved critical post-release issues within 1 hour.</li>
+                <li>Drove a pre-launch announcement for Cypherock X0 that generated 200+ orders within a week, with average profit holding steady at $8K+ USD.</li>
                 <li>Scaled Canton Network wallet growth to 20,000+ users in 30 days via funnel and distribution experiments.</li>
-                <li>Productized Claude + MCP AI workflows that reduced query processing time by 85–90% and speed execution by 40%.</li>
+                <li>Productized Claude + MCP AI workflows that reduced query processing time by 85–90% and sped up execution by 40%.</li>
                 <li>Led white-label and Odix Pay delivery across multi-chain integrations; contributed to AMM monetization design.</li>
               </ul>
             </div>
